@@ -52,16 +52,6 @@ Everything runs on the Jetson: no cloud, no saved video, no saved audio. Only th
 
 ## Demo
 
-![Scan sweep](docs/media/demo_scan.gif)
-*Sweep and count: the robot stops, counts, turns, and repeats.*
-
-![Spoken question and answer](docs/media/demo_qa.gif)
-*Asking "How many people are in the room?" and hearing the answer.*
-
-Full demo video: [link to YouTube unlisted / Stream]
-
-![Detections on the live view](docs/media/results_detection.png)
-*Live view with person detections and the per-view count.*
 
 ## System Architecture
 
@@ -90,11 +80,12 @@ flowchart LR
 |---|---|
 | NVIDIA Jetson Orin Nano developer kit | JetPack 7.2 |
 | Logitech C270 HD webcam | Video and microphone (USB) |
-| Chassis, two DC motors, wheels with tires | [model / link] |
+| Chassis, two DC motors, wheels with tires |
 | L298N dual H-bridge driver | Both enable jumpers removed |
-| External motor battery | [voltage / type] |
+| External motor battery |
 | Speaker | JBL Clip 3 (Bluetooth) or a USB speaker |
-| Jumper wires | |
+| Jumper wires | 
+|CAD MODELS|
 
 **Wiring (Jetson board pin numbers):**
 
@@ -160,12 +151,12 @@ cd ..
 python3 -m piper.download_voices en_US-lessac-medium --data-dir src/voices
 ```
 
-The engine is tied to the Jetson and TensorRT version it was built on, so rebuild it after any JetPack update. Model weights are not stored in this repository.
+The engine is tied to the Jetson and TensorRT version it was built on, so rebuild it after any JetPack update.
 
-**Wiring and calibration (once, with the wheels off the ground):**
+**Wiring and calibration (do this once, with the wheels off the ground):**
 ```bash
 export PYTHONPATH=$PWD/src
-bash scripts/pinmux_fix.sh                          # after every boot
+bash scripts/pinmux_fix.sh                          
 python3 scripts/motor_check.py                      # confirm both wheels agree on "forward"
 python3 scripts/turn_calibrate.py 1.0 60            # measure degrees per second, press s to save
 ```
@@ -180,13 +171,13 @@ bash scripts/pinmux_fix.sh                          # motor pins, after every bo
 ./scripts/connect_speaker.sh <speaker MAC address>  # Bluetooth only; skip for a USB speaker
 jupyter lab
 ```
-Open `notebooks/robot_demo.ipynb`, choose the **Python (yolo-env)** kernel, and run the cells in order: setup, conversation, scan, main flow. Point the robot at the left side of the room first. The robot announces the scan, sweeps, says the count, and then waits for a keypress before each question. Type `q` to quit.
+Open `notebooks/robot_demo.ipynb`, choose the **Python (yolo-env)** kernel, and run the cells in order: setup, conversation, scan, main flow. Point the robot at the side of the room first. The robot announces the scan, sweeps, says the count, and then waits for a keypress before each question. Type `q` to quit.
 
 **Stop safely:** press the Stop button in the notebook (the motors brake and release), and switch off the motor battery.
 
 Test pieces on their own: `python3 scripts/chat_test.py` (questions, no hardware), `python3 scripts/scan_selftest.py` (counting logic simulation), `python3 scripts/intent_tests.py` (question-understanding accuracy).
 
-**Known issues:** see the troubleshooting list below.
+**Known issues:**
 - NumPy 2 breaks OpenCV: `pip install "numpy==1.26.4"`.
 - Motors silent after reboot: run `bash scripts/pinmux_fix.sh`.
 - No camera, mic or speaker over SSH: the audio and device access works best with a desktop session (turn on automatic login).
@@ -225,11 +216,11 @@ Measured on the Jetson Orin Nano. Targets are from our Milestone 1 plan.
 
 ## Limitations, Ethics & Future Work
 
-**Limitations.** The robot counts only what the camera sees during the sweep. Overlapping or partly hidden people can be missed, and the detector is less reliable at the edges of the frame. Timed turns drift because there are no encoders. Question understanding is rule-based, so unusual phrasing gets "I can only answer questions about the people in the room."
+**Limitations.** The robot counts only what the camera sees during the sweep. Overlapping or partly hidden people can be missed. The detector is also less reliable at the edges of the frame. Timed turns can also drift because there are no encoders. Question understanding is rule-based, so unusual phrasing gets "I can only answer questions about the people in the room."
 
-**Ethics and privacy (Module 3).** All processing is on the device; nothing is sent over a network. Camera frames are shown live and never saved, the voice recording is deleted right after transcription, and the robot counts people without identifying them. We have not yet tested detection across lighting conditions or demographics, so we cannot claim it performs equally for everyone. Safety: the motor code caps any single spin at 4 s, brakes after every turn, and the battery has a manual switch.
+**Ethics and privacy.** All of the processing is on the device, so nothing is sent over a network. The camera frames are shown live and never saved, and the voice recording is deleted right after transcription. The robot also counts people without identifying them. We have not yet tested detection across lighting conditions or demographics, so we cannot claim it performs equally for everyone. Safety: the motor code caps any single spin at 4 s, brakes after every turn, and the battery has a manual switch.
 
-**Future work.** Camera-based turn correction (visual odometry), a wake word instead of a keypress, "who is on my left?" answers using the stored bearings, a bias and robustness evaluation, and an optional small on-device language model.
+**Future work.** We can implement a camera-based turn correction (visual odometry). We can also use a wake word instead of a keypress, "who is on my left?" answers using the stored bearings, and then an optional small on-device language model would improve the project.
 
 ## Repository Structure
 
@@ -255,7 +246,6 @@ room-scanning-robot/
 - [Piper](https://github.com/OHF-Voice/piper1-gpl), neural text to speech (GPL-3.0).
 - [NVIDIA Jetson.GPIO](https://github.com/NVIDIA/jetson-gpio), [TensorRT](https://developer.nvidia.com/tensorrt), JetPack, and the NVIDIA Teaching Kit materials used in ME/EE 5990.
 - [OpenCV](https://opencv.org/), [PyTorch](https://pytorch.org/), PipeWire / WirePlumber.
-- README structure modeled on [LeGO-LOAM](https://github.com/robustfieldautonomylab/Lego-loam).
 
 ## AI-Use Disclosure
 
