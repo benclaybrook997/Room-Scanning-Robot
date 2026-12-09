@@ -261,45 +261,6 @@ room-scanning-robot/
 
 We used Claude (Anthropic) as a coding and documentation assistant for: the setup and troubleshooting steps for JetPack 7.2, the scanning and view-merging logic, the motor driver and calibration scripts, the speech and conversation modules, the test scripts, and drafting this README and our slides. [Edit to match who used what.] Every AI-assisted file was run and tested on the robot and reviewed by the team before inclusion. Flowcharts of the AI-assisted code:
 
-**Scan loop (`scan_room`)**
-```mermaid
-flowchart TD
-  A[Start scan] --> B[Hold still 1 s]
-  B --> C[Detect people in 10 frames]
-  C --> D[Keep the median-count frame]
-  D --> E{Last stop?}
-  E -- no --> F[Turn about 43 degrees clockwise] --> B
-  E -- yes --> G[Turn back to the start heading]
-  G --> H[Merge views by bearing]
-  H --> I[Return unique count]
-```
-
-**View merging (`merge_views`)**
-```mermaid
-flowchart TD
-  A[For each stop] --> B[For each detection in the view]
-  B --> C[Bearing = heading + x offset times field of view]
-  C --> D{Within 6 degrees of a person from an earlier stop?}
-  D -- yes --> E[Same person, do not add]
-  D -- no --> F[New person]
-  E --> G[Next detection]
-  F --> G
-```
-
-**Question and answer (`ask_once`)**
-```mermaid
-flowchart TD
-  A[Record until silence] --> B[Whisper transcribes]
-  B --> C[Delete the recording]
-  C --> D{Any text?}
-  D -- no --> E[Say: sorry, I did not catch that]
-  D -- yes --> F[Match the question to an intent]
-  F --> G{Needs a scan?}
-  G -- yes --> H[Run scan_room and update the count]
-  G -- no --> I[Build the answer from the stored count]
-  H --> J[Piper speaks the answer]
-  I --> J
-```
 
 ## License
 
