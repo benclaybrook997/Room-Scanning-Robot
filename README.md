@@ -3,9 +3,9 @@
 **A Jetson Orin Nano robot that sweeps a room, counts the people in it, and answers spoken questions about what it saw, all on-device with no internet.**
 
 ![Robot scanning a room](docs/media/hero.gif)
-*The robot turns through four stops, counts at each one, then announces the total.*
 
-Developed by [Member 1], [Member 2], [Member 3], and [Member 4] as the final project for
+
+Developed by Ben Claybrook, Cole Humphrey, and Braedon O'Farrell as the final project for
 ME/EE 5990: Edge AI and Robotics, University of Vermont, Fall 2026.
 Instructor: Dr. Alireza Fath.
 
@@ -13,10 +13,9 @@ Instructor: Dr. Alireza Fath.
 
 | Name | Main role | Link |
 |---|---|---|
-| [Member 1] | [e.g., perception and counting] | [GitHub/LinkedIn] |
-| [Member 2] | [e.g., motors and mechanical design] | [GitHub/LinkedIn] |
-| [Member 3] | [e.g., speech and conversation] | [GitHub/LinkedIn] |
-| [Member 4] | [e.g., testing and documentation] | [GitHub/LinkedIn] |
+| Ben Claybrook | perception and counting | https://www.linkedin.com/in/benjamin-claybrook-221aa0338/ |
+| Cole Humphrey | motors and mechanical design | https://www.linkedin.com/in/cole-humphrey-/] |
+| Braedon O'farrell | speech and conversation | https://www.linkedin.com/in/braedon-o-farrell-1b3532387/ |
 
 ## Table of Contents
 
@@ -49,7 +48,7 @@ Everything runs on the Jetson: no cloud, no saved video, no saved audio. Only th
 - Rule-based question understanding with follow-ups ("and earlier?")
 - Privacy by design: counts only, no identification, recordings deleted after transcription
 
-**Course modules integrated:** vision deep neural networks, autonomous robotics, natural language / conversational AI, and diversity, ethics and security (privacy).
+**Course modules integrated:** Natural language / conversational AI, and diversity, ethics and security (privacy).
 
 ## Demo
 
