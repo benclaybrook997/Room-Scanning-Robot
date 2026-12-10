@@ -79,7 +79,7 @@ flowchart LR
 
 ## Hardware
 
-![Robot](docs/media/robot.jpg)
+
 *The robot: Jetson Orin Nano, webcam, L298N driver, two motors, battery and speaker.*
 <img width="3023" height="4031" alt="Image" src="https://github.com/user-attachments/assets/21d646c4-bbcc-4edf-9f8e-a2af13a0a539" />
 
