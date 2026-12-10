@@ -178,6 +178,14 @@ jupyter lab
 ```
 Open `notebooks/robot_demo.ipynb`, choose the **Python (yolo-env)** kernel, and run the cells in order: setup, conversation, scan, main flow. Point the robot at the side of the room first. The robot announces the scan, sweeps, says the count, and then waits for a keypress before each question. Type `q` to quit.
 
+The second main kernel should have the following output:
+<img width="1997" height="1322" alt="Screenshot 2026-12-09 203349" src="https://github.com/user-attachments/assets/91b7a080-434d-4598-a567-48d2c01e19dd" />
+
+The Main run Kernal at the bottom of the file should show an image from the camera and then the following output after the room is scanned:
+<img width="1765" height="470" alt="Screenshot 2026-12-09 203421" src="https://github.com/user-attachments/assets/e6ac1ee6-b2eb-4e82-bd2b-c463aeaec36c" />
+<img width="2085" height="1740" alt="Screenshot 2026-12-09 203405" src="https://github.com/user-attachments/assets/7bdd01fd-78c9-40f9-838a-54638b7a92da" />
+
+
 **Stop safely:** press the Stop button in the notebook (the motors brake and release), and switch off the motor battery.
 
 Test pieces on their own: `python3 scripts/chat_test.py` (questions, no hardware), `python3 scripts/scan_selftest.py` (counting logic simulation), `python3 scripts/intent_tests.py` (question-understanding accuracy).
