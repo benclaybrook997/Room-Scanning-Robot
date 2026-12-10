@@ -44,7 +44,6 @@ Instructor: Dr. Alireza Fath.
 Knowing how many people are in a room usually means counting by hand, and a fixed camera only sees one angle. This robot turns itself through about 180 degrees, counts the people it sees at four stops, merges the views so nobody is counted twice, and then answers questions by voice ("How many people are here?", "Is the number even or odd?", "When did you last scan?").
 
 Everything runs on the Jetson: no cloud, no saved video, no saved audio. Only the people counts are kept.
-
 **Key features**
 - 4-stop sweep over about 180 degrees, with overlap-aware merging of views
 - Person detection with a YOLO26n TensorRT FP16 engine
