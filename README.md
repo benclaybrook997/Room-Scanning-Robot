@@ -280,7 +280,7 @@ If you use this project, please cite it as:
 
 ```
 Ben Claybrook, Cole Humphrey, Braedon O'farrell. Room-Scanning Robot. ME/EE 5990: Edge AI and Robotics,
-University of Vermont, Fall 2026. https://github.com/518/room-scanning-robot
+University of Vermont, Fall 2026. https://github.com/benclaybrook997/room-scanning-robot
 ```
 
 
