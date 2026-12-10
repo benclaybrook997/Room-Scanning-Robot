@@ -2,7 +2,7 @@
 
 **A Jetson Orin Nano robot that sweeps a room, counts the people in it, and answers spoken questions about what it saw, all on-device with no internet.**
 
-![Robot scanning a room](docs/media/hero.gif)
+![Robot scanning a room](docs/media/GIF1.mov)
 
 
 Developed by Ben Claybrook, Cole Humphrey, and Braedon O'Farrell as the final project for
