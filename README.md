@@ -81,6 +81,7 @@ flowchart LR
 
 ![Robot](docs/media/robot.jpg)
 *The robot: Jetson Orin Nano, webcam, L298N driver, two motors, battery and speaker.*
+<img width="3023" height="4031" alt="Image" src="https://github.com/user-attachments/assets/21d646c4-bbcc-4edf-9f8e-a2af13a0a539" />
 
 | Part | Notes |
 |---|---|
@@ -212,13 +213,13 @@ Measured on a Jetson Orin Nano (JetPack 7.2.1) with a Logitech C270 camera, YOLO
 | Camera throughput | 15.3 fps |
 | TensorRT engine size | 7.3 MB |
 | Engine export time | 763 s |
-| Inference speed | [__] ms per frame ([__] fps) |
+| Inference speed | 9.2 ms per frame (108 fps) |
 | People-count accuracy (exact match) | 23 / 25 trials (96%) |
 | Mean absolute count error | 0.08 people |
 | Double-counted people | 2 of 25 trials |
 | Average scan time | 20.958 s |
 | Q&A intent accuracy | 25 / 25 questions |
-| Q&A response latency | [__] s (end of speech to start of reply) |
+| Q&A response latency | 3.2 s (end of speech to start of reply) |
 
 Results come from a small sample size in the same lighting and location. Further testing should be completed in other locations with different lighting to find more accurate results.
 
