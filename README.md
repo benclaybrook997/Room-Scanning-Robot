@@ -279,6 +279,14 @@ Released under the **GNU Affero General Public License v3.0** (see [LICENSE](LIC
 If you use this project, please cite it as:
 
 ```
-[Member 1], [Member 2], [Member 3], [Member 4]. Room-Scanning Robot. ME/EE 5990: Edge AI and Robotics,
-University of Vermont, Fall 2026. https://github.com/<your-team>/room-scanning-robot
+Ben Claybrook, Cole Humphrey, Braedon O'farrell. Room-Scanning Robot. ME/EE 5990: Edge AI and Robotics,
+University of Vermont, Fall 2026. https://github.com/518/room-scanning-robot
 ```
+
+
+
+
+
+
+
+
