@@ -205,20 +205,22 @@ Test pieces on their own: `python3 scripts/chat_test.py` (questions, no hardware
 
 ## Results & Evaluation
 
-Measured on the Jetson Orin Nano. Targets are from our Milestone 1 plan.
+Measured on a Jetson Orin Nano (JetPack 7.2.1) with a Logitech C270 camera, YOLO26n TensorRT FP16 engine.
 
-| Metric | Target (M1) | Measured |
-|---|---|---|
-| People count matches the true count | [target] | [__ of __ scans] |
-| Questions understood (paraphrased set) | [target] | [__ %] |
-| Speech transcribed correctly | [target] | [__ %] |
-| Delay from end of question to start of answer | [target] | [__ s] |
-| Full 180 degree scan time | [target] | [__ s] |
-| Webcam frame rate | n/a | 15.3 fps |
-| TensorRT engine size / export time | n/a | 7.3 MB / 763 s |
+| Metric | Result |
+|---|---|
+| Camera throughput | 15.3 fps |
+| TensorRT engine size | 7.3 MB |
+| Engine export time | 763 s |
+| Inference speed | [__] ms per frame ([__] fps) |
+| People-count accuracy (exact match) | 23 / 25 trials (96%) |
+| Mean absolute count error | 0.08 people |
+| Double-counted people | 2 of 25 trials |
+| Average scan time | 20.958 s |
+| Q&A intent accuracy | 25 / 25 questions |
+| Q&A response latency | [__] s (end of speech to start of reply) |
 
-![Results](docs/media/results_plot.png)
-*[Caption: describe the results figure, for example counted versus true people per scan.]*
+Results come from a small sample size in the same lighting and location. Further testing should be completed in other locations with different lighting to find more accurate results.
 
 ## Limitations, Ethics & Future Work
 
