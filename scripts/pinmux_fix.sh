@@ -1,0 +1,7 @@
+#!/bin/bash
+sudo busybox devmem 0x2430068 w 0x8
+sudo busybox devmem 0x2430070 w 0x8
+sudo busybox devmem 0x243D048 w 0x5
+sudo busybox devmem 0x2434080 w 0x5
+sudo busybox devmem 0x2440020 w 0x5
+sudo busybox devmem 0x2434040 w 0x4

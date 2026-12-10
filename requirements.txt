@@ -1,0 +1,11 @@
+# torch/torchvision come from the CUDA 13 index:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+# OpenCV is the system package (apt: python3-opencv), do not pip install opencv-python.
+numpy==1.26.4
+ultralytics
+openai-whisper
+piper-tts
+Jetson.GPIO
+jupyterlab
+ipykernel
+ipywidgets

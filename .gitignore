@@ -1,0 +1,17 @@
+models/*.engine
+models/*.onnx
+models/*.pt
+*.engine
+*.onnx
+*.pt
+src/voices/
+src/robot_config.json
+*.wav
+/*.jpg
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*_backup.py
+requirements-before-*.txt
+stats.log
+.env
