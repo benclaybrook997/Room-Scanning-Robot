@@ -6,8 +6,6 @@
 
 
 
-https://github.com/user-attachments/assets/4eed54d7-e8d4-49fd-9f2b-1d9651b3775b
-
 https://github.com/user-attachments/assets/9988c6ab-6cdc-4b57-8ad6-d13e3ba635c5
 
 
@@ -57,7 +55,7 @@ Everything runs on the Jetson: no cloud, no saved video, no saved audio. Only th
 **Course modules integrated:** Natural language / conversational AI, and diversity, ethics and security (privacy).
 
 ## Demo
-
+https://github.com/user-attachments/assets/4eed54d7-e8d4-49fd-9f2b-1d9651b3775b
 
 ## System Architecture
 
