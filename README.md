@@ -19,9 +19,9 @@ Instructor: Dr. Alireza Fath.
 
 | Name | Main role | Link |
 |---|---|---|
-| Ben Claybrook | perception and counting | https://www.linkedin.com/in/benjamin-claybrook-221aa0338/ |
-| Cole Humphrey | motors and mechanical design | https://www.linkedin.com/in/cole-humphrey-/] |
-| Braedon O'farrell | speech and conversation | https://www.linkedin.com/in/braedon-o-farrell-1b3532387/ |
+| Ben Claybrook | speech and conversation | https://www.linkedin.com/in/benjamin-claybrook-221aa0338/ |
+| Cole Humphrey | mechanical design | https://www.linkedin.com/in/cole-humphrey-/] |
+| Braedon O'farrell | motor movement | https://www.linkedin.com/in/braedon-o-farrell-1b3532387/ |
 
 ## Table of Contents
 
