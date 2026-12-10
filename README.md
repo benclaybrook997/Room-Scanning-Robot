@@ -117,9 +117,9 @@ Motors on OUT1/OUT2 and OUT3/OUT4; battery positive on VIN/+12V. Pins 15, 31, 33
 | TensorRT | 10.16.x | FP16 engine for the detector |
 | OpenCV | 4.6.0 (Ubuntu `python3-opencv`) | Camera capture, drawing |
 | NumPy | 1.26.4 (pinned) | Arrays (NumPy 2 breaks the system OpenCV) |
-| openai-whisper | [version] | Speech to text (`base.en`) |
-| piper-tts | [version] | Text to speech (`en_US-lessac-medium`) |
-| Jetson.GPIO | [version] | Motor driver pins |
+| openai-whisper | 20250624 | Speech to text (`base.en`) |
+| piper-tts | 1.8.0 | Text to speech (`en_US-lessac-medium`) |
+| Jetson.GPIO | 2.1.13 | Motor driver pins |
 | ipywidgets / JupyterLab | 8.1.9 / [version] | Notebook and live video |
 
 Dependencies are in [`requirements.txt`](requirements.txt); exact versions of everything on the test machine are in [`docs/versions.txt`](docs/versions.txt).
