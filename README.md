@@ -90,7 +90,11 @@ flowchart LR
 | External motor battery |
 | Speaker | JBL Clip 3 (Bluetooth) or a USB speaker |
 | Jumper wires | 
-|CAD MODELS|
+|c270_camera_mount.stl|
+|caster_shround_65mm.stl|
+|chassis.stl|
+|caster_base_65mm.stl|
+|jetson_upper_structure.stl|
 
 **Wiring (Jetson board pin numbers):**
 
