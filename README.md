@@ -164,7 +164,7 @@ python3 -m piper.download_voices en_US-lessac-medium --data-dir src/voices
 
 The engine is tied to the Jetson and TensorRT version it was built on, so rebuild it after any JetPack update.
 
-**Wiring and calibration (do this once, with the wheels off the ground):**
+**Wiring and calibration (do this once):**
 ```bash
 export PYTHONPATH=$PWD/src
 bash scripts/pinmux_fix.sh                          
@@ -187,7 +187,7 @@ Open `notebooks/robot_demo.ipynb`, choose the **Python (yolo-env)** kernel, and 
 The second main kernel should have the following output:
 <img width="1997" height="1322" alt="Screenshot 2026-12-09 203349" src="https://github.com/user-attachments/assets/91b7a080-434d-4598-a567-48d2c01e19dd" />
 
-The Main run Kernal at the bottom of the file should show an image from the camera and then the following output after the room is scanned:
+The Main run Kernel at the bottom of the file should show an image from the camera, and then the following output after the room is scanned:
 <img width="1765" height="470" alt="Screenshot 2026-12-09 203421" src="https://github.com/user-attachments/assets/e6ac1ee6-b2eb-4e82-bd2b-c463aeaec36c" />
 <img width="2085" height="1740" alt="Screenshot 2026-12-09 203405" src="https://github.com/user-attachments/assets/7bdd01fd-78c9-40f9-838a-54638b7a92da" />
 
@@ -199,12 +199,12 @@ Test pieces on their own: `python3 scripts/chat_test.py` (questions, no hardware
 **Known issues:**
 - NumPy 2 breaks OpenCV: `pip install "numpy==1.26.4"`.
 - Motors silent after reboot: run `bash scripts/pinmux_fix.sh`.
-- No camera, mic or speaker over SSH: the audio and device access works best with a desktop session (turn on automatic login).
+- No camera, mic or speaker over SSH: the audio and device access work best with a desktop session (turn on automatic login).
 - "Device or resource busy" on GPIO: a notebook kernel still holds the pins; restart the kernel.
 
 ## Technical Approach
 
-**Detection.** Pretrained YOLO26n (COCO), person class only, no custom training and no custom dataset. Exported to ONNX and then to a 7.3 MB TensorRT FP16 engine (export about 763 s on the Orin Nano). Webcam 1280x720 at a measured 15.3 fps.
+**Detection.** Pretrained YOLO26n (COCO), person class only, no custom training and no custom dataset. Exported to ONNX and then to a 7.3 MB TensorRT FP16 engine (export took about 763 s on the Orin Nano). Webcam 1280x720 at a measured 15.3 fps.
 
 **Scanning.** Four stops over about 180 degrees. The field of view is estimated at 52 degrees ([confirm by measurement]), so the robot turns (180 - 52) / 3 = about 43 degrees between stops. At each stop it holds still for 1 s, runs the detector on 10 frames, and keeps the frame with the median count.
 
