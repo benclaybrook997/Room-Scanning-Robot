@@ -204,17 +204,17 @@ Test pieces on their own: `python3 scripts/chat_test.py` (questions, no hardware
 
 ## Technical Approach
 
-**Detection.** Pretrained YOLO26n (COCO), person class only, no custom training and no custom dataset. Exported to ONNX and then to a 7.3 MB TensorRT FP16 engine (export took about 763 s on the Orin Nano). Webcam 1280x720 at a measured 15.3 fps.
+**Detection.** Pretrained YOLO26n (COCO), person class only. Exported to ONNX and then to a 7.3 MB TensorRT FP16 engine (export took about 763 s on the Orin Nano). Webcam 1280x720 at a measured 15.3 fps.
 
 **Scanning.** Four stops over about 180 degrees. The field of view is estimated at 52 degrees ([confirm by measurement]), so the robot turns (180 - 52) / 3 = about 43 degrees between stops. At each stop it holds still for 1 s, runs the detector on 10 frames, and keeps the frame with the median count.
 
 **Counting without double counts.** Each detection becomes a bearing: the robot's heading plus (x - 0.5) times the field of view. Detections within 6 degrees of a person seen at an earlier stop are treated as the same person; detections in the same view are always different people. Logic: `src/scan.py`, tested by `scripts/scan_selftest.py`.
 
-**Motion.** L298N driver with software PWM (100 Hz) on the enable pins, because Jetson.GPIO provides PWM only on hardware PWM pins. Timed turns using a calibrated degrees-per-second value, followed by a short active brake. No encoders, so heading drifts over many scans.
+**Motion.** L298N driver with software PWM on the enable pins, because Jetson.GPIO provides PWM only on hardware PWM pins. Timed turns using a calibrated degrees-per-second value, followed by a short active brake. No encoders, so heading drifts over many scans.
 
-**Conversation.** Whisper `base.en` on the GPU (recording stops when you stop talking), rule-based intents (count, presence, parity, last scan, comparison, privacy, help, repeat, greeting) with follow-up handling, and a Piper voice kept loaded in memory.
+**Conversation.** Whisper `base.en` on the GPU (recording stops when you stop talking), rule-based intents with follow-up handling, and a Piper voice kept loaded in memory.
 
-**Alternatives we tried or rejected:** Docker (the Jetson PyTorch image has no TensorRT support on JetPack 7.2); faster-whisper (aarch64 wheels are CPU-only); the CSI IMX219 camera (replaced by a USB webcam for its microphone); hardware PWM (only available on pin 33).
+**Alternatives we tried or rejected:** Docker (the Jetson PyTorch image has no TensorRT support on JetPack 7.2); faster-whisper (aarch64 wheels are CPU-only); the CSI IMX219 camera (replaced by a USB webcam for its microphone).
 
 ## Results & Evaluation
 
