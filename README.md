@@ -56,6 +56,7 @@ Everything runs on the Jetson: no cloud, no saved video, no saved audio. Only th
 ## Demo
 https://github.com/user-attachments/assets/4eed54d7-e8d4-49fd-9f2b-1d9651b3775b
 
+See the full project using the YouTube link below!
 https://www.youtube.com/watch?v=xjiF_hqJrFE
 
 ## System Architecture
