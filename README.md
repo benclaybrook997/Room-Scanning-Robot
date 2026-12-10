@@ -264,7 +264,7 @@ room-scanning-robot/
 
 ## AI-Use Disclosure
 
-We used Claude (Anthropic) as a coding and documentation assistant for: the setup and troubleshooting steps for JetPack 7.2, the scanning and view-merging logic, the motor driver and calibration scripts, the speech and conversation modules, the test scripts, and drafting this README and our slides. [Edit to match who used what.] Every AI-assisted file was run and tested on the robot and reviewed by the team before inclusion. Flowcharts of the AI-assisted code:
+We used Claude (Anthropic) as a coding and documentation assistant for: the setup and troubleshooting steps for JetPack 7.2, the test scripts, helping fix errors and troubleshoot problems, and then drafting/formatting this README. Every AI-assisted file was run and tested on the robot and reviewed by the team before inclusion.
 
 
 ## License
