@@ -18,7 +18,7 @@ Instructor: Dr. Alireza Fath.
 | Name | Main role | Link |
 |---|---|---|
 | Ben Claybrook | speech and conversation | https://www.linkedin.com/in/benjamin-claybrook-221aa0338/ |
-| Cole Humphrey | mechanical design | https://www.linkedin.com/in/cole-humphrey-/] |
+| Cole Humphrey | mechanical design | https://www.linkedin.com/in/cole-humphrey-/ |
 | Braedon O'farrell | motor movement | https://www.linkedin.com/in/braedon-o-farrell-1b3532387/ |
 
 ## Table of Contents
@@ -108,7 +108,7 @@ flowchart LR
 | Right direction | 15, 33 | IN3, IN4 |
 | Ground | 6 | GND (also battery negative) |
 
-Motors on OUT1/OUT2 and OUT3/OUT4; battery positive on VIN/+12V. Pins 15, 31, 33 and 37 need a pinmux fix after every boot (`scripts/pinmux_fix.sh`). Camera mount / CAD files: [link or `hardware/`].
+Motors on OUT1/OUT2 and OUT3/OUT4; battery positive on VIN/+12V. Pins 15, 31, 33 and 37 need a pinmux fix after every boot (`scripts/pinmux_fix.sh`). Camera mount / CAD files: CAD_Files/.
 
 ## Software & Libraries
 
@@ -125,7 +125,7 @@ Motors on OUT1/OUT2 and OUT3/OUT4; battery positive on VIN/+12V. Pins 15, 31, 33
 | openai-whisper | 20250624 | Speech to text (`base.en`) |
 | piper-tts | 1.8.0 | Text to speech (`en_US-lessac-medium`) |
 | Jetson.GPIO | 2.1.13 | Motor driver pins |
-| ipywidgets / JupyterLab | 8.1.9 / [version] | Notebook and live video |
+| ipywidgets / JupyterLab | 8.1.9 | Notebook and live video |
 
 Dependencies are in [`requirements.txt`](requirements.txt); exact versions of everything on the test machine are in [`docs/versions.txt`](docs/versions.txt).
 
@@ -144,7 +144,7 @@ source ~/yolo-env/bin/activate
 pip install -U pip
 
 # 3. Get the code
-git clone https://github.com/<your-team>/room-scanning-robot.git
+git clone https://github.com/benclaybrook997/room-scanning-robot.git
 cd room-scanning-robot
 
 # 4. Python packages. Torch must come from the CUDA 13 index on JetPack 7.2.
@@ -206,7 +206,7 @@ Test pieces on their own: `python3 scripts/chat_test.py` (questions, no hardware
 
 **Detection.** Pretrained YOLO26n (COCO), person class only. Exported to ONNX and then to a 7.3 MB TensorRT FP16 engine (export took about 763 s on the Orin Nano). Webcam 1280x720 at a measured 15.3 fps.
 
-**Scanning.** Four stops over about 180 degrees. The field of view is estimated at 52 degrees ([confirm by measurement]), so the robot turns (180 - 52) / 3 = about 43 degrees between stops. At each stop it holds still for 1 s, runs the detector on 10 frames, and keeps the frame with the median count.
+**Scanning.** Four stops over about 180 degrees. The field of view is estimated at 52 degrees, so the robot turns (180 - 52) / 3 = about 43 degrees between stops. At each stop it holds still for 1 s, runs the detector on 10 frames, and keeps the frame with the median count.
 
 **Counting without double counts.** Each detection becomes a bearing: the robot's heading plus (x - 0.5) times the field of view. Detections within 6 degrees of a person seen at an earlier stop are treated as the same person; detections in the same view are always different people. Logic: `src/scan.py`, tested by `scripts/scan_selftest.py`.
 
@@ -226,7 +226,7 @@ Measured on a Jetson Orin Nano (JetPack 7.2.1) with a Logitech C270 camera, YOLO
 | TensorRT engine size | 7.3 MB |
 | Engine export time | 763 s |
 | Inference speed | 9.2 ms per frame (108 fps) |
-| People-count accuracy (exact match) | 23 / 25 trials (96%) |
+| People-count accuracy (exact match) | 23 / 25 trials (92%) |
 | Mean absolute count error | 0.08 people |
 | Double-counted people | 2 of 25 trials |
 | Average scan time | 20.958 s |
